@@ -31,7 +31,8 @@ export class AbiNotVerifiedError extends Error {}
 export type FetchAbiError = AbiApiError | AbiNotVerifiedError | Error;
 
 const makeAbiUrl = (address: string) =>
-  formatUrl("https://api.etherscan.io", "/api", {
+  formatUrl("https://api.etherscan.io", "/v2/api", {
+    chainid: "1",
     module: "contract",
     action: "getabi",
     address,
@@ -243,7 +244,8 @@ type EthSupplyResponse =
     };
 
 const makeEthSupplyUrl = () =>
-  formatUrl("https://api.etherscan.io", "/api", {
+  formatUrl("https://api.etherscan.io", "/v2/api", {
+    chainid: "1",
     module: "stats",
     action: "ethsupply",
     apiKey: Config.getEtherscanApiKey(),
