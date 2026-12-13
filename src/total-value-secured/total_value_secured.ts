@@ -355,7 +355,7 @@ const buildRankingFromCoin = (coin: CoinV1): TvsRanking => ({
   detail: coin.symbol,
   famFollowerCount: undefined,
   followerCount: undefined,
-  imageUrl: undefined,
+  imageUrl: coin.imageUrl ?? undefined,
   links: undefined,
   marketCap: coin.marketCapEth,
   name: coin.name,
@@ -373,7 +373,8 @@ const buildRankingWithContractDetailsFromCoin = (
 ): TvsRanking => ({
   ...buildRankingFromCoin(coin),
   contractAddresses: NEA.of(contractDetails.contractAddress),
-  imageUrl: contractDetails.imageUrl,
+  // Prefer CoinGecko's image. Ours often points at a Twitter avatar, and those URLs break whenever the account changes its avatar.
+  imageUrl: coin.imageUrl ?? contractDetails.imageUrl,
 });
 
 const buildRankingWithAllDetailsFromCoin = (
